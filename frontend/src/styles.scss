@@ -1,0 +1,243 @@
+@use '@angular/material' as mat;
+
+// ── Brand palette (light green) ──────────────────────────────────────────────
+$smart-green: (
+  50: #ecfdf5,
+  100: #d1fae5,
+  200: #a7f3d0,
+  300: #6ee7b7,
+  400: #34d399,
+  500: #10b981,
+  600: #059669,
+  700: #047857,
+  800: #065f46,
+  900: #064e3b,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+
+$primary: mat.define-palette($smart-green, 500, 100, 700);
+$accent: mat.define-palette($smart-green, 300, 50, 600);
+$warn: mat.define-palette(mat.$red-palette, 600);
+
+$typography: mat.define-typography-config(
+  $font-family: 'Inter, system-ui, -apple-system, sans-serif',
+  $headline-1: mat.define-typography-level(2rem, 2.5rem, 700, $letter-spacing: -0.025em),
+  $headline-2: mat.define-typography-level(1.75rem, 2.25rem, 600, $letter-spacing: -0.02em),
+  $headline-3: mat.define-typography-level(1.5rem, 2rem, 600, $letter-spacing: -0.015em),
+  $headline-4: mat.define-typography-level(1.25rem, 1.75rem, 600),
+  $headline-5: mat.define-typography-level(1.125rem, 1.5rem, 600),
+  $headline-6: mat.define-typography-level(1rem, 1.5rem, 600),
+  $subtitle-1: mat.define-typography-level(1rem, 1.5rem, 500),
+  $subtitle-2: mat.define-typography-level(0.875rem, 1.25rem, 500),
+  $body-1: mat.define-typography-level(0.9375rem, 1.5rem, 400),
+  $body-2: mat.define-typography-level(0.8125rem, 1.25rem, 400),
+  $button: mat.define-typography-level(0.875rem, 1rem, 600, $letter-spacing: 0.01em),
+  $caption: mat.define-typography-level(0.75rem, 1rem, 400, $letter-spacing: 0.02em),
+);
+
+$theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: $typography,
+    density: 0,
+  )
+);
+
+@include mat.core();
+@include mat.all-component-themes($theme);
+
+// ── Design tokens ────────────────────────────────────────────────────────────
+:root {
+  --color-primary: #10b981;
+  --color-primary-light: #34d399;
+  --color-primary-soft: #d1fae5;
+  --color-primary-muted: #ecfdf5;
+  --color-primary-dark: #047857;
+  --color-surface: #ffffff;
+  --color-background: #f4f8f6;
+  --color-text: #1a2e24;
+  --color-text-secondary: #4b6358;
+  --color-text-muted: #7a9186;
+  --color-border: #dce8e1;
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-border: #e8f0eb;
+  --color-sidebar-active: #ecfdf5;
+  --color-sidebar-active-text: #047857;
+  --shadow-sm: 0 1px 2px rgba(16, 48, 32, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 48, 32, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// ── Material overrides ───────────────────────────────────────────────────────
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: var(--color-primary);
+  --mdc-protected-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button {
+  border-radius: var(--radius-sm) !important;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-fab,
+.mat-mdc-mini-fab {
+  border-radius: var(--radius-sm) !important;
+}
+
+.mat-mdc-card {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--color-border);
+}
+
+.mat-mdc-form-field {
+  font-size: 0.9375rem;
+}
+
+.mat-mdc-table {
+  font-size: 0.875rem;
+}
+
+.mat-mdc-header-row {
+  background: var(--color-primary-muted);
+}
+
+.mat-mdc-header-cell {
+  color: var(--color-primary-dark) !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+// ── Layout utilities ─────────────────────────────────────────────────────────
+.page {
+  padding: 28px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+table {
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.low-stock {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 360px;
+  padding-top: 8px;
+}
+
+.status-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.status-inactive {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.badge-inbound {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.badge-outbound {
+  color: #dc2626;
+  font-weight: 600;
+}
